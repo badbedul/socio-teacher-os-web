@@ -3,35 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123f2c">
-  <title>SOCIO TEACHER OS</title>
+  <meta name="theme-color" content="#203d30">
+  <meta name="description" content="Portal personal SOCIO TEACHER OS untuk Nida Dhiya Ulhak, ruang administrasi pembelajaran Sosiologi.">
+  <title>Welcome, Nida · SOCIO TEACHER OS</title>
   <style>
-    :root{--green:#176b45;--dark:#123f2c;--soft:#eaf5ef;--ink:#1f2937;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7f6}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,Helvetica,sans-serif}
-    .top{background:var(--dark);color:#fff;padding:18px 22px}.top b{font-size:19px}.top small{display:block;color:#c9e4d4;margin-top:4px}
-    main{max-width:1100px;margin:32px auto;padding:0 18px}.hero{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
-    h1{margin:0 0 8px;font-size:26px}.muted{color:var(--muted);line-height:1.6}.status{display:inline-flex;align-items:center;gap:8px;background:var(--soft);color:var(--green);padding:8px 12px;border-radius:99px;font-size:13px;font-weight:700;margin:14px 0}
-    .dot{width:8px;height:8px;border-radius:50%;background:#16a34a}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-    a.btn{display:inline-block;text-decoration:none;background:var(--green);color:#fff;padding:12px 16px;border-radius:9px;font-weight:700}
-    a.btn.secondary{background:#edf2ef;color:var(--dark)}.note{margin-top:18px;padding:14px;border-left:3px solid var(--green);background:#f8fbf9;color:#475569;font-size:13px;line-height:1.6}
-    footer{text-align:center;color:#94a3b8;font-size:12px;padding:24px}
+    :root{
+      --forest:#203d30;--forest-2:#315744;--sage:#eaf0e7;--sage-2:#dce7d9;
+      --cream:#fffdf8;--paper:#f7f8f3;--ink:#2e3d33;--muted:#78867c;
+      --gold:#c4a56b;--rose:#d5a4ad;--line:#e7ebe3;--shadow:0 22px 60px rgba(34,57,43,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:
+      radial-gradient(circle at 8% 12%,rgba(220,231,217,.72),transparent 27%),
+      radial-gradient(circle at 92% 78%,rgba(245,226,226,.48),transparent 25%),
+      var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+    .topbar{height:76px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(218,226,215,.8);background:rgba(255,253,248,.8);backdrop-filter:blur(14px)}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--forest);font-size:12px;font-weight:850;letter-spacing:.15em}
+    .brand-mark{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#e6eee1,#f8e9ec);color:#66806a;font-size:20px;box-shadow:inset 0 0 0 1px #ffffff}
+    .brand small{display:block;margin-top:3px;font-size:9px;font-weight:550;letter-spacing:.12em;color:var(--muted)}
+    .top-label{font-size:10px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:#89958b}
+    main{width:min(1120px,calc(100% - 40px));margin:48px auto 38px}
+    .hero{position:relative;isolation:isolate;min-height:450px;padding:clamp(30px,6vw,72px);border:1px solid #e7e9df;border-radius:30px;overflow:hidden;background:linear-gradient(112deg,#fffefa 0%,#f2f6ef 62%,#fbf0f0 100%);box-shadow:var(--shadow);display:flex;align-items:center}
+    .hero:before{content:"";position:absolute;z-index:-1;width:470px;height:470px;right:-80px;top:-270px;border-radius:50%;background:rgba(255,255,255,.5)}
+    .hero:after{content:"";position:absolute;z-index:-1;width:300px;height:300px;right:120px;bottom:-250px;border-radius:50%;background:rgba(222,233,218,.5)}
+    .copy{max-width:650px;position:relative;z-index:2}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:#798779;font-size:10px;font-weight:850;letter-spacing:.2em;text-transform:uppercase;margin-bottom:20px}
+    .eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(196,165,107,.13)}
+    h1{margin:0;color:var(--forest);font-size:clamp(36px,5.5vw,62px);line-height:1.08;letter-spacing:-.065em;font-weight:780}
+    h1 span{color:#a18455}
+    .lead{font-size:15px;line-height:1.9;color:#738078;max-width:580px;margin:20px 0 0}
+    .hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:25px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #e1e8dc;border-radius:99px;background:#ffffffa8;color:#58715c;font-size:11px;font-weight:750}
+    .personal-note{font-size:11px;color:#a37f89;font-weight:650}
+    .art{position:absolute;right:clamp(28px,7vw,92px);top:50%;transform:translateY(-50%);width:220px;height:220px;display:grid;place-items:center}
+    .orbit{position:absolute;inset:13px;border:1px dashed rgba(157,139,100,.45);border-radius:50%;transform:rotate(-20deg)}
+    .orbit:after{content:"";position:absolute;right:23px;top:16px;width:10px;height:10px;border-radius:50%;background:#d2b77f;box-shadow:0 0 0 6px rgba(210,183,127,.16)}
+    .flower{width:132px;height:132px;display:grid;place-items:center;border-radius:42px 42px 52px 42px;background:linear-gradient(145deg,#e6eee1,#f8e8eb);color:#6e896f;font-size:61px;box-shadow:inset 0 0 0 1px #ffffffd9,0 20px 45px rgba(66,91,68,.14);transform:rotate(-9deg)}
+    .spark{position:absolute;top:16px;left:28px;color:#b69760;font-size:27px}
+    .heart{position:absolute;right:10px;bottom:24px;color:#c68f9d;font-size:31px;transform:rotate(12deg)}
+    .art-caption{position:absolute;bottom:3px;left:5px;color:#8a9689;font-size:9px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+    .below{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:18px}
+    .panel{border:1px solid var(--line);border-radius:20px;background:rgba(255,253,248,.88);padding:23px 25px;box-shadow:0 10px 30px rgba(34,57,43,.035)}
+    .panel h2{font-size:14px;color:#385541;margin:0 0 8px;letter-spacing:-.02em}
+    .panel p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+    .feature-list{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:17px}
+    .feature{padding:13px 10px;border:1px solid #e9ede5;background:#fffefa;border-radius:13px;text-align:center}
+    .feature b{display:block;font-size:11px;color:#4e6954;margin-bottom:3px}
+    .feature span{font-size:10px;color:#89958b}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    a.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 18px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
+    a.button:hover{transform:translateY(-2px)}
+    .primary{background:linear-gradient(130deg,#315c45,#203f30);color:white;box-shadow:0 9px 19px rgba(35,77,54,.16)}
+    .primary:hover{box-shadow:0 13px 24px rgba(35,77,54,.22)}
+    .secondary{background:#eff3ed;color:#426149;border:1px solid #e1e9df}
+    .security{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px 16px;border:1px solid #e8ecdf;background:#f4f7f0;border-radius:13px;color:#758276;font-size:11px;line-height:1.7}
+    .security strong{color:#526b55}
+    footer{text-align:center;padding:8px 20px 28px;color:#9aa49a;font-size:10px;letter-spacing:.08em}
+    @media(max-width:780px){
+      .topbar{height:66px}.top-label{display:none}main{margin:25px auto;width:min(100% - 26px,620px)}
+      .hero{min-height:0;padding:32px 25px 28px;border-radius:23px}.copy{max-width:100%}
+      .art{position:relative;right:auto;top:auto;transform:none;width:104px;height:110px;flex:0 0 104px;margin-left:-6px;margin-right:-7px;align-self:center}
+      .orbit{inset:6px}.flower{width:68px;height:68px;border-radius:23px;font-size:32px}.spark{top:0;left:0;font-size:16px}.heart{right:0;bottom:5px;font-size:19px}.art-caption{display:none}
+      h1{font-size:clamp(33px,8vw,46px)}.lead{font-size:13px;margin-top:15px}.eyebrow{font-size:8px;letter-spacing:.15em}
+      .below{grid-template-columns:1fr}.panel{padding:19px}.feature-list{gap:7px}.feature{padding:11px 6px}
+    }
+    @media(max-width:420px){.hero{padding:26px 18px}.art{width:75px;flex-basis:75px}.hero-meta{gap:7px}.pill{font-size:9px;padding:7px 9px}.personal-note{font-size:9px}.actions a.button{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
-  <header class="top"><b>SOCIO TEACHER OS</b><small>Administrasi Guru Sosiologi · V1</small></header>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✿</span>
+      <span>SOCIO TEACHER OS<small>PERSONAL TEACHING SPACE · V1</small></span>
+    </div>
+    <div class="top-label">A thoughtful space for teaching</div>
+  </header>
+
   <main>
-    <section class="hero">
-      <h1>Selamat datang di SOCIO TEACHER OS</h1>
-      <p class="muted">Portal administrasi pembelajaran untuk membantu pengelolaan absensi, nilai, jurnal harian, dan laporan kelas.</p>
-      <div class="status"><span class="dot"></span> Portal tampilan GitHub Pages</div>
-      <p class="muted">Tampilan publik ini merupakan pintu masuk aplikasi. Data kelas dan fungsi administrasi tetap dikelola melalui layanan Google yang aksesnya dibatasi untuk pemilik akun.</p>
-      <div class="actions">
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbzHcvIsrDTxvMLlV8kYEYlK6rhFDkG8q7h4t9Fw0HnKY3fp-lGZ-I5a0oRNFrrS5u_n/exec" target="_blank" rel="noopener">Buka Aplikasi Administrasi</a>
-        <a class="btn secondary" href="https://github.com/badbedul/socio-teacher-os" target="_blank" rel="noopener">Repository Sumber</a>
+    <section class="hero" aria-labelledby="welcome-title">
+      <div class="copy">
+        <div class="eyebrow">A little corner made for you</div>
+        <h1 id="welcome-title">Selamat datang,<br><span>Nida Dhiya Ulhak</span> ♡</h1>
+        <p class="lead">Satu ruang kecil untuk merapikan kelas, mencatat setiap proses, dan merayakan kemajuan belajar. Semoga setiap harinya membawa cerita baik, ide baru, dan banyak hal yang membanggakan.</p>
+        <div class="hero-meta">
+          <span class="pill">✦ Sosiologi · Fase E</span>
+          <span class="personal-note">Pelan-pelan, satu hal baik setiap hari.</span>
+        </div>
       </div>
-      <div class="note"><b>Keamanan:</b> Jangan memasukkan data siswa, NIS, nilai, kredensial, atau file spreadsheet ke repository publik ini. Login dan pengelolaan data tetap dilakukan pada aplikasi Google yang sudah dibatasi aksesnya.</div>
+      <div class="art" aria-hidden="true">
+        <div class="orbit"></div><div class="flower">✿</div>
+        <span class="spark">✧</span><span class="heart">♡</span>
+        <span class="art-caption">little steps, big impact</span>
+      </div>
     </section>
+
+    <div class="below">
+      <section class="panel">
+        <h2>Ruang administrasi Nida</h2>
+        <p>Semua kebutuhan administrasi pembelajaran dikumpulkan dalam satu tempat. Masuk ke ruang administrasi untuk mulai bekerja.</p>
+        <div class="feature-list">
+          <div class="feature"><b>Absensi</b><span>Catatan kehadiran</span></div>
+          <div class="feature"><b>Nilai</b><span>Rekap pembelajaran</span></div>
+          <div class="feature"><b>Jurnal & PDF</b><span>Dokumentasi kelas</span></div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://script.google.com/macros/s/AKfycbzHcvIsrDTxvMLlV8kYEYlK6rhFDkG8q7h4t9Fw0HnKY3fp-lGZ-I5a0oRNFrrS5u_n/exec" target="_blank" rel="noopener">Buka Ruang Administrasi <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/badbedul/socio-teacher-os" target="_blank" rel="noopener">Repository Sumber</a>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>Untuk perjalanan mengajar yang bermakna ♡</h2>
+        <p>Semoga ruang ini membuat pekerjaan terasa lebih ringan, waktu lebih tertata, dan energi bisa lebih banyak diberikan untuk hal yang paling penting: mendampingi proses belajar siswa.</p>
+        <div class="security"><span aria-hidden="true">✦</span><span><strong>Catatan keamanan.</strong> Halaman GitHub Pages ini hanya portal sambutan. Data siswa dan administrasi tetap berada di aplikasi Google yang aksesnya dibatasi untuk pemilik akun.</span></div>
+      </aside>
+    </div>
   </main>
-  <footer>SOCIO TEACHER OS · Portal tampilan GitHub Pages</footer>
+
+  <footer>SOCIO TEACHER OS · MADE WITH CARE FOR NIDA DHIYA ULHAK</footer>
 </body>
 </html>
